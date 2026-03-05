@@ -1,0 +1,137 @@
+.top-header {
+  height: 60px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Left */
+.left-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Right */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.portal-name {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Logout button */
+.logout-btn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #6a11cb, #ff6a00);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Overlay */
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Modal Box */
+.logout-box {
+  width: 320px;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+}
+
+/* 🔴 Header (Danger Red Gradient) */
+.logout-header {
+  background: linear-gradient(90deg, #dc2626, #b91c1c);
+  color: white;
+  padding: 12px 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Body */
+.logout-body {
+  padding: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Footer */
+.logout-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px;
+}
+
+/* Cancel Button */
+.cancel-btn {
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  background: #f3f4f6;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cancel-btn:hover {
+  background: #e5e7eb;
+}
+
+/* 🔴 Confirm Button (Danger Red) */
+.confirm-btn {
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: none;
+  background: #dc2626;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.confirm-btn:hover {
+  background: #b91c1c;
+  box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

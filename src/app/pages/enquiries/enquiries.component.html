@@ -1,0 +1,266 @@
+<div class="enquiries-page">
+
+  <!-- Header row -->
+<div class="header-row">
+  <p class="page-title">Enquiries List</p>
+
+  <div class="table-controls">
+
+    <!-- Add Button -->
+    <button class="btn add-btn" (click)="openAddModal()">
+      <i class="fa-solid fa-plus"></i>
+      Add 
+    </button>
+
+    <!-- Search -->
+    <input 
+      type="text" 
+      placeholder="🔍 Search..." 
+      [(ngModel)]="searchText"
+      (input)="applyFilter()"
+    />
+    
+  </div>
+</div>
+
+  <div class="table-container">
+    <table class="table">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>City</th>
+          <th>Date</th>
+          <th class="text-center">Action</th> 
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let enquiry of paginatedData">
+          <td>{{ enquiry.id }}</td>
+          <td>{{ enquiry.name }}</td>
+          <td>{{ enquiry.email }}</td>
+          <td>{{ enquiry.mobile }}</td>
+          <td>{{ enquiry.city }}</td>
+          <td>{{ enquiry.date | date:'dd MMM yyyy' }}</td>
+
+          <td class="action-buttons">
+            <button class="btn view" (click)="viewEnquiry(enquiry)">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+
+            <button class="btn edit" (click)="editEnquiry(enquiry)">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+
+         <button class="btn delete" (click)="openDeleteModal(enquiry.id)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+          </td>
+        </tr>
+
+         <!-- No Data Row -->
+  <tr *ngIf="paginatedData.length === 0">
+    <td colspan="7" class="text-center text-muted">
+      No Records Found!
+    </td>
+  </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+  <!-- Pagination RIGHT -->
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">←</button>
+
+    <span>Page {{ currentPage }} / {{ totalPages }}</span>
+
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">→</button>
+  </div>
+
+</div>
+
+
+<!-- VIEW MODAL -->
+<div class="custom-modal" *ngIf="viewModal">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h3>View Details</h3>
+      <button class="close-btn" (click)="closeViewModal()">×</button>
+    </div>
+
+   <div class="modal-body">
+
+  <div class="info-row">
+    <div class="label">Name:</div>
+    <div class="value">{{ selectedRow?.name }}</div>
+  </div>
+
+  <div class="info-row">
+    <div class="label">Email:</div>
+    <div class="value">{{ selectedRow?.email }}</div>
+  </div>
+
+  <div class="info-row">
+    <div class="label">Mobile:</div>
+    <div class="value">{{ selectedRow?.mobile }}</div>
+  </div>
+
+  <div class="info-row">
+    <div class="label">City:</div>
+    <div class="value">{{ selectedRow?.city }}</div>
+  </div>
+
+  <div class="info-row">
+    <div class="label">Date:</div>
+    <div class="value">
+      {{ selectedRow?.date | date:'dd MMM yyyy' }}
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</div>
+
+<!-- EDIT MODAL 
+<div class="custom-modal" *ngIf="editModal">
+  <div class="modal-box">
+
+    <div class="modal-header">
+      <h3>Edit Details</h3>
+      <button class="close-btn" (click)="closeEditModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="form-row">
+        <label>Name:</label>
+        <input type="text" [(ngModel)]="editRow.name">
+      </div>
+
+      <div class="form-row">
+        <label>Email:</label>
+        <input type="email" [(ngModel)]="editRow.email">
+      </div>
+
+      <div class="form-row">
+        <label>Mobile:</label>
+        <input type="text" [(ngModel)]="editRow.mobile">
+      </div>
+
+      <div class="form-row">
+        <label>City:</label>
+        <input type="text" [(ngModel)]="editRow.city">
+      </div>
+
+      <div class="form-row">
+        <label>Date:</label>
+        <input type="date" [(ngModel)]="editRow.date">
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="save-btn" (click)="updateEnquiry()">Update</button>
+    </div>
+
+  </div>
+</div>
+
+Delete Confirmation Modal 
+<div class="custom-modal" *ngIf="showDeleteModal">
+  <div class="logout-box">
+
+    <div class="logout-header">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Confirm Delete
+    </div>
+
+    <div class="logout-body">
+      Are you sure you want to delete?
+    </div>
+
+    <div class="logout-footer">
+      <button class="cancel-btn" (click)="closeDeleteModal()">Cancel</button>
+      <button class="confirm-btn" (click)="confirmDelete()">Delete</button>
+    </div>
+
+  </div>
+</div> -->
+
+<!-- Add Enquiry Modal -->
+<div class="custom-modal" *ngIf="addModal">
+  <div class="modal-box">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <h3>Add Enquiry</h3>
+      <button class="close-btn" (click)="closeAddModal()">×</button>
+    </div>
+
+    <!-- FORM -->
+    <form #enquiryForm="ngForm" (ngSubmit)="saveEnquiry()">
+
+      <div class="modal-body">
+
+        <div class="form-row">
+          <label>Name:</label>
+          <input 
+            type="text" 
+            name="name"
+            [(ngModel)]="newRow.name"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label>Email:</label>
+          <input 
+            type="email" 
+            name="email"
+            [(ngModel)]="newRow.email"
+            required
+          >
+        </div>
+
+        <div class="form-row">
+          <label>Mobile:</label>
+          <input 
+            type="text" 
+            name="mobile"
+            [(ngModel)]="newRow.mobile"
+          >
+        </div>
+
+        <div class="form-row">
+          <label>City:</label>
+          <input 
+            type="text" 
+            name="city"
+            [(ngModel)]="newRow.city"
+          >
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+        <button 
+          type="submit" 
+          class="save-btn"
+          [disabled]="!enquiryForm.valid"
+        >
+          Save
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>

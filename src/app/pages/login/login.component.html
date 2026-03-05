@@ -1,0 +1,42 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="logo-section">
+      <h1>Login</h1>
+      <h3>Sign Into Your Account</h3>
+    </div>
+
+    <form (ngSubmit)="login()" #f="ngForm">
+
+      <div class="input-group">
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Email Id"
+          required
+        />
+        <span class="icon">
+          <i class="fa fa-envelope"></i>
+        </span>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Password"
+          required
+        />
+      <span class="icon">
+      <i class="fa fa-lock"></i>
+    </span>
+      </div>
+
+      <button class="login-btn">Login</button>
+
+    </form>
+
+  </div>
+</div>

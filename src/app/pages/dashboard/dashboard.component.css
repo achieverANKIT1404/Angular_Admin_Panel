@@ -1,0 +1,72 @@
+.dashboard {
+  padding: 10px;
+}
+
+/* Card */
+.serviceBox {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  width: 30%;
+}
+
+.serviceBox:hover {
+  transform: translateY(-5px);
+}
+
+/* Icon */
+.service-icon span {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6a11cb, #ff6a00);
+  color: #fff;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+/* Title */
+.serviceBox h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Status */
+.notice-status {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  text-decoration: none;
+}
+
+.status-total {
+  background: #f1f1f1;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+a {
+  text-decoration: none;
+}
+
+.status-pill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.status-pill.active {
+  background: #28a745;
+}
+
+.status-pill.deactive {
+  background: #dc3545;
+}
