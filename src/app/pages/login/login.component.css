@@ -58,3 +58,17 @@
   cursor: pointer;
 }
 
+input.ng-invalid.ng-touched,
+input.ng-invalid.ng-dirty {
+  border: 1px solid red;
+}
+
+input.ng-valid.ng-touched {
+  border: 1px solid green;
+}
+
+.error-msg{
+  color: red;
+  font-size: 15px;
+  margin-bottom: 10px;
+}

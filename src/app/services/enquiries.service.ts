@@ -6,22 +6,26 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class EnquiriesService {
-  deleteEnquiry(id: number) {
-    throw new Error('Method not implemented.');
-  }
-  updateEnquiry(editRow: any) {
-    throw new Error('Method not implemented.');
-  }
+  
 
-  apiUrl = 'http://localhost:8080/angular-admin/api/';
+  private apiUrl = 'https://testing1.raisoni.net/ankit/api/';
 
   constructor(private http: HttpClient) {}
 
-  addEnquiry(data: any): Observable<any> {
-    return this.http.post(this.apiUrl, + 'insert_enquiry.php', data);
-  }
+  addEnquiry(data: any) {
+  return this.http.post(this.apiUrl + 'insert_enquiry.php', data);
+}
 
-   getEnquiries(): Observable<any> {
-    return this.http.get(this.apiUrl);   // VERY IMPORTANT RETURN
-  }
+getEnquiries(): Observable<any> {
+  return this.http.get(this.apiUrl + 'select_enquiry.php'); 
+}
+
+updateEnquiry(data: any): Observable<any> {
+  return this.http.post(this.apiUrl + 'update_enquiry.php', data);
+}
+
+ deleteEnquiry(id: number) {
+  return this.http.delete(this.apiUrl + 'delete_enquiry.php?id=' + id);
+}
+ 
 }

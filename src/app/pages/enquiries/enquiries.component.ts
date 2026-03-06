@@ -7,6 +7,10 @@ import { EnquiriesService } from 'src/app/services/enquiries.service';
 })
 export class EnquiriesComponent implements OnInit {
 
+  showModal: boolean | undefined;
+enquiry: any;
+  rows: any;
+
   constructor(private enquiriesService: EnquiriesService) {}
 
   // ================= INIT =================
@@ -19,11 +23,11 @@ export class EnquiriesComponent implements OnInit {
   filteredData: any[] = [];
 
   getEnquiries() {
-    this.enquiriesService.getEnquiries().subscribe((res: any) => {
-      this.enquiries = res.data || [];
-      this.filteredData = [...this.enquiries];
-    });
-  }
+  this.enquiriesService.getEnquiries().subscribe((res: any) => {
+    this.enquiries = res || [];
+    this.filteredData = [...this.enquiries];
+  });
+}
 
   // ================= VIEW =================
   viewModal = false;
@@ -39,24 +43,26 @@ export class EnquiriesComponent implements OnInit {
   }
 
   // ================= EDIT =================
-  editModal = false;
   editRow: any = {};
+  editModal = false;
 
-  editEnquiry(row: any) {
-    this.editRow = { ...row };
-    this.editModal = true;
-  }
+editEnquiry(row: any) {
+  this.editRow = { ...row };   // copy row data
+  this.editModal = true;
+}
 
-  closeEditModal() {
-    this.editModal = false;
-  }
+ closeEditModal() {
+  this.editModal = false;
+}
 
-  // updateEnquiry() {
-  //   this.enquiriesService.updateEnquiry(this.editRow).subscribe(() => {
-  //     this.getEnquiries();
-  //     this.editModal = false;
-  //   });
-  // }
+ updateEnquiry() {
+  this.enquiriesService.updateEnquiry(this.editRow).subscribe((res:any)=>{
+    console.log(res);
+
+    this.getEnquiries();  // reload table
+    this.closeEditModal();
+  });
+}
 
   // ================= DELETE =================
   deleteId: number | null = null;
@@ -72,11 +78,27 @@ export class EnquiriesComponent implements OnInit {
     this.deleteId = null;
   }
 
-  // confirmDelete() {
-  //   if (this.deleteId !== null) {
-  //     this.deleteEnquiry(this.deleteId);
-  //   }
-  // }
+  confirmDelete() {
+  if (this.deleteId !== null) {
+
+    this.enquiriesService.deleteEnquiry(this.deleteId).subscribe({
+      next: (res: any) => {
+
+        // Remove deleted row from table
+        this.rows = this.rows.filter((r: any) => r.id !== this.deleteId);
+
+        this.closeDeleteModal();
+
+        alert("Deleted successfully");
+
+      },
+      error: (err) => {
+        console.error(err);
+      }
+    });
+
+  }
+}
 
   // deleteEnquiry(id: number) {
   //   this.enquiriesService.deleteEnquiry(id).subscribe(() => {
@@ -110,13 +132,20 @@ export class EnquiriesComponent implements OnInit {
   }
 
   saveEnquiry() {
-    this.enquiriesService.addEnquiry(this.newRow).subscribe(() => {
+  console.log("Clicked Save");
+  console.log(this.newRow);
+
+  this.enquiriesService.addEnquiry(this.newRow).subscribe(
+    (res:any) => {
+      console.log("API Response:", res);
       this.getEnquiries();
       this.closeAddModal();
-        console.log('Clicked Save');  // 👈 add this
-
-    });
-  }
+    },
+    (error) => {
+      console.error("API Error:", error);
+    }
+  );
+}
 
   // ================= SEARCH =================
   searchText: string = '';
@@ -136,7 +165,7 @@ export class EnquiriesComponent implements OnInit {
 
   // ================= PAGINATION =================
   currentPage: number = 1;
-  pageSize: number = 5;
+  pageSize: number = 4;
 
   get totalPages(): number {
     return Math.ceil(this.filteredData.length / this.pageSize);

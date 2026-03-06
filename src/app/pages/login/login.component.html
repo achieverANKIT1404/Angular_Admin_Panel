@@ -6,37 +6,66 @@
       <h3>Sign Into Your Account</h3>
     </div>
 
-    <form (ngSubmit)="login()" #f="ngForm">
+    <form (ngSubmit)="login(f)" #f="ngForm">
 
-      <div class="input-group">
-        <input
-          type="email"
-          name="email"
-          [(ngModel)]="email"
-          placeholder="Email Id"
-          required
-        />
-        <span class="icon">
-          <i class="fa fa-envelope"></i>
-        </span>
-      </div>
+  <!-- Email -->
+  <div class="input-group">
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      #emailRef="ngModel"
+      placeholder="Email Id"
+      required
+      email
+    />
 
-      <div class="input-group">
-        <input
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          placeholder="Password"
-          required
-        />
-      <span class="icon">
+    <span class="icon">
+      <i class="fa fa-envelope"></i>
+    </span>
+  </div>
+
+  <!-- Email Validation -->
+  <div class="error-msg" *ngIf="(emailRef.invalid && (emailRef.touched || f.submitted))">
+    <small *ngIf="emailRef.errors?.['required']">
+      Email is required
+    </small>
+    <small *ngIf="emailRef.errors?.['email']">
+      Enter valid email address
+    </small>
+  </div>
+
+
+  <!-- Password -->
+  <div class="input-group">
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      #passwordRef="ngModel"
+      placeholder="Password"
+      required
+      minlength="6"
+    />
+
+    <span class="icon">
       <i class="fa fa-lock"></i>
     </span>
-      </div>
+  </div>
 
-      <button class="login-btn">Login</button>
+  <!-- Password Validation -->
+  <div class="error-msg" *ngIf="(passwordRef.invalid && (passwordRef.touched || f.submitted))">
+    <small *ngIf="passwordRef.errors?.['required']">
+      Password is required
+    </small>
+    <small *ngIf="passwordRef.errors?.['minlength']">
+      Minimum 6 characters required
+    </small>
+  </div>
 
-    </form>
+  <button class="login-btn">Login</button>
+
+</form>
 
   </div>
 </div>

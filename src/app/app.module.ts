@@ -13,7 +13,8 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { EnquiriesComponent } from './pages/enquiries/enquiries.component';
 import { CommonModule } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { TokenInterceptor } from './interceptors/token.interceptor';
 
 @NgModule({
   declarations: [
@@ -36,7 +37,13 @@ import { HttpClientModule } from '@angular/common/http';
 
 
   ],
-  providers: [],
+  providers: [
+{
+  provide: HTTP_INTERCEPTORS,
+  useClass: TokenInterceptor,
+  multi: true
+}
+],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
